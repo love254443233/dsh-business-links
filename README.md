@@ -24,10 +24,10 @@
 
 此版本适用于 **DSH 0.2.3-alpha.2**，需要 Node.js `^24.22.3` 或 `>=26.13.1`。其他 DSH 版本的客户端接口可能不同；安装器会拒绝不匹配的版本。
 
-仓库公开上传到 GitHub 后，将 `OWNER` 替换为 GitHub 用户名或组织名，`COMMIT_SHA` 替换为实际提交号：
+代码仓库为 [love254443233/dsh-business-links](https://github.com/love254443233/dsh-business-links)。推送代码后，将 `COMMIT_SHA` 替换为已发布的提交号：
 
 ```sh
-dsh plugin --profile web add 'github:OWNER/dsh-business-links#COMMIT_SHA'
+dsh plugin --profile web add 'github:love254443233/dsh-business-links#COMMIT_SHA'
 dsh --profile web --dump-config
 ```
 
@@ -84,11 +84,4 @@ dsh --profile web --dump-config
 
 ## 上传到 GitHub
 
-在 GitHub 新建空的公开仓库 `dsh-business-links`，然后在本目录运行：
-
-```sh
-git remote add origin git@github.com:OWNER/dsh-business-links.git
-git push -u origin main
-```
-
-将 `OWNER` 换成实际用户名或组织名。分享安装命令时，建议使用确定的提交号，避免仓库更新后安装到不同代码。
+本地仓库的 `origin` 已设为 `git@github.com:love254443233/dsh-business-links.git`。发布时在本目录运行 `git push -u origin main`。分享安装命令时，建议使用确定的提交号，避免仓库更新后安装到不同代码。

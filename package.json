@@ -47,5 +47,9 @@
     "lib/types",
     "src",
     "LICENSE"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/love254443233/dsh-business-links.git"
+  }
 }

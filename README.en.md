@@ -24,10 +24,10 @@ The screenshots show the Chinese interface with `example.com` URLs and contain n
 
 This release supports **DSH 0.2.3-alpha.2** and requires Node.js `^24.22.3` or `>=26.13.1`. Client interfaces may differ in other DSH versions; the installer rejects incompatible versions.
 
-After publishing this repository publicly on GitHub, replace `OWNER` with your GitHub user or organization and `COMMIT_SHA` with the published commit:
+The repository is [love254443233/dsh-business-links](https://github.com/love254443233/dsh-business-links). After pushing the code, replace `COMMIT_SHA` with the published commit:
 
 ```sh
-dsh plugin --profile web add 'github:OWNER/dsh-business-links#COMMIT_SHA'
+dsh plugin --profile web add 'github:love254443233/dsh-business-links#COMMIT_SHA'
 dsh --profile web --dump-config
 ```
 
@@ -84,11 +84,4 @@ The plugin is distributed under the MIT license. Its source was extracted from `
 
 ## Publishing to GitHub
 
-Create an empty public GitHub repository named `dsh-business-links`, then run from this directory:
-
-```sh
-git remote add origin git@github.com:OWNER/dsh-business-links.git
-git push -u origin main
-```
-
-Replace `OWNER` with the actual user or organization. Share a commit-pinned install command so later repository updates do not silently change the installed code.
+This checkout has `origin` set to `git@github.com:love254443233/dsh-business-links.git`. Publish it with `git push -u origin main` from this directory. Share a commit-pinned install command so later repository updates do not silently change the installed code.
