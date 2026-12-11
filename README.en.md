@@ -25,18 +25,30 @@ The second command should show the `dsh-business-links` layer and its `business-
 
 If an existing overlay loads an older `business-links` plugin, remove that row before installing this package so the sidebar entry is not registered twice.
 
-## Using the plugin
+## Features and usage
 
-1. Expand **Business systems** in the left sidebar and select **Manage business systems**.
-2. Select **Add business system**, enter a name and absolute URL, and save. Names are limited to 40 characters and URLs to 2,048 characters.
-3. Use **Move up** and **Move down** to reorder entries. Turn off **Show in sidebar** to hide a submenu item without deleting it; hidden entries remain in the manager. Entries can also be edited or removed.
-4. Select a system in the submenu to open it in DSH's main area. Use **Open in new window** in the page header when a site cannot be embedded.
+### Sidebar and embedded pages
 
-Each browser stores at most 30 links. An HTTPS workspace accepts only HTTPS URLs; an HTTP workspace also accepts HTTP URLs. URLs containing a username or password and non-web schemes such as `javascript:` and `data:` are rejected.
+Select **Business systems** in the left sidebar to expand or collapse its submenu. Only entries with **Show in sidebar** enabled appear there, in the order shown by the manager; **Manage business systems** follows the system entries. Selecting a system embeds its page in DSH's main area. The page header offers **Open in new window** and **Manage business systems** to return to the manager. Each target site manages its own sign-in; the plugin does not store site credentials.
+
+### Manager actions
+
+Open **Manage business systems** from the sidebar. Each row shows the system name, URL, and the actions below. Reordering, visibility changes, and removal are saved immediately; there is no separate **Save** step for them.
+
+| Action | Result |
+| --- | --- |
+| **Add business system** | Enter a name and absolute URL, then select **Save** to append the entry. New entries are shown in the sidebar by default. **Cancel** discards the input. |
+| **Move up** / **Move down** | Move the entry one position per click. Visible systems immediately follow the new order in the sidebar. **Move up** is disabled on the first row and **Move down** on the last. Hidden entries remain in the overall order and return to their saved position when shown again. |
+| **Show in sidebar** | Turn it off to remove the entry from the submenu while keeping it in the manager and exported configuration. Turning it back on restores the saved position. Hiding the system currently open in the main area returns to the manager. |
+| **Edit** | Change the name or URL and select **Save**. The entry keeps its order and visibility. **Cancel** discards the changes. |
+| **Remove** | Immediately remove the entry and its submenu item. If that system is open, the main area returns to the manager. An earlier export can be imported to restore an accidentally removed entry. |
+| **Import config** / **Export config** | Merge systems from a JSON file or download the current configuration, as described below. |
+
+For example, with **CRM, Project management, Reports** in that order, selecting **Move up** on **Reports** produces **CRM, Reports, Project management**. Each browser stores at most 30 systems. Names must be 1–40 characters and URLs no more than 2,048 characters. An HTTPS workspace accepts only HTTPS URLs; an HTTP workspace also accepts HTTP URLs. URLs containing a username or password and non-web schemes such as `javascript:` and `data:` are rejected.
 
 ## Importing and exporting link configuration
 
-Select **Export config** on the manager page to download `dsh-business-systems.json`, including link order and visibility. Select **Import config** to merge a JSON file. The format below omits `id`, which the plugin generates for new entries:
+Select **Export config** in the manager to download `dsh-business-systems.json`. The file lists all systems in manager order, including hidden ones; each entry contains `id`, `title`, `url`, and `visible`. Select **Import config** to merge a JSON file. The example omits `id`, which the plugin generates for new entries:
 
 ```json
 {
@@ -48,9 +60,9 @@ Select **Export config** on the manager page to download `dsh-business-systems.j
 }
 ```
 
-Import matches existing entries by ID, case-insensitive name, or complete URL. A match is updated in its current position; new entries are appended in file order. `label` is also accepted in place of `title`. Files are limited to 256 KB and 30 entries. A format or URL validation failure leaves the existing configuration unchanged.
+The file must have `version: 1` and a `links` array. Each entry requires `title` (or `label`) and `url`; `id` is optional, and an omitted `visible` defaults to shown. Import matches existing entries by ID, case-insensitive name, or complete URL: a match is updated in its current position, and new entries are appended in file order. Files are limited to 256 KB and 30 entries. A format or URL validation failure leaves the existing configuration unchanged. The manager shows an error if browser storage is unavailable.
 
-Links are stored in this browser's `localStorage` under `dsh:business-links:v1`; they do not sync across devices. Different DSH accounts on the same browser origin see the same local links. Each target site manages its own sign-in. If its CSP or `X-Frame-Options` prevents iframe embedding, use the new-window action.
+Links are stored in this browser's `localStorage` under `dsh:business-links:v1`; they do not sync across devices. Different DSH accounts on the same browser origin see the same local links. If a target site’s CSP or `X-Frame-Options` prevents iframe embedding, use the new-window action.
 
 ## Plugin configuration and maintenance
 
