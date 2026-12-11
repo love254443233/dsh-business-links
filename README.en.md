@@ -4,11 +4,21 @@ English | [中文](README.md)
 
 Manage business-system shortcuts in the DeepSeek Harness (DSH) left sidebar. The plugin provides an expandable submenu, embedded pages, link management, and JSON configuration import and export.
 
+## Screenshots
+
+### Left sidebar
+
+The expanded **Business systems** group shows **客户管理 CRM** (Customer CRM), **项目管理** (Project management), and **管理业务系统** (Manage business systems). The hidden **报表中心** (Reports) entry does not appear in the submenu. [Open the sidebar image](docs/images/sidebar.png).
+
 ![Expanded Business systems sidebar with two example links and the management entry](docs/images/sidebar.png)
 
-![Business systems manager with ordering, visibility, import, and export controls](docs/images/manager.png)
+### Business systems manager
 
-The screenshots use `example.com` URLs and contain no real business systems or account data.
+The manager shows three example systems, plus **Import config**, **Export config**, **Add business system**, move, visibility, edit, and remove controls. The **报表中心** (Reports) visibility switch is off. [Open the manager image](docs/images/manager.png).
+
+![Business systems manager with ordering, visibility, edit, remove, import, and export controls](docs/images/manager.png)
+
+The screenshots show the Chinese interface with `example.com` URLs and contain no real business systems or account data.
 
 ## Compatibility and installation
 
