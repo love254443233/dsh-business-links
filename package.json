@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-business-links",
+  "name": "dsh-business-links",
   "version": "0.2.3-alpha.2",
   "description": "在 DSH 侧栏管理并打开多个业务系统网页",
   "type": "module",
@@ -37,6 +37,9 @@
     }
   },
   "files": [
+    "README.md",
+    "README.en.md",
+    "docs/images",
     "cordis.patch.yml",
     "lib/index.js",
     "lib/client.js",

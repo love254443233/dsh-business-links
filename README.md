@@ -1,48 +1,72 @@
-# 业务系统侧栏插件
+# dsh-business-links
 
-为 DeepSeek Harness（DSH）Web 工作台增加可展开的「业务系统」菜单。用户可在管理页添加、编辑、排序、隐藏、导入或导出业务系统网址；点击子菜单后，网页在 DSH 主区域打开，也可使用「在新窗口打开」。
+[English](README.en.md) | 中文
 
-## 适用版本
+在 DeepSeek Harness（DSH）的左侧导航栏集中管理业务系统入口。插件提供可展开的子菜单、内嵌网页、链接管理，以及 JSON 配置导入和导出。
 
-此仓库的预构建文件面向 **DSH 0.2.3-alpha.2** 与其要求的 Node.js 版本。插件使用该版本的客户端侧栏接口；其他版本需要重新编译并验证，安装时的兼容性检查会拒绝不匹配的版本。
+![展开后的业务系统侧栏，显示两个示例链接和管理入口](docs/images/sidebar.png)
 
-## 从 GitHub 安装
+![业务系统管理页，显示链接排序、显示开关和导入导出操作](docs/images/manager.png)
 
-将本仓库上传到公开 GitHub 仓库后，在安装了匹配版本 DSH 的机器上运行：
+截图使用 `example.com` 示例网址，不包含实际业务系统或账号数据。
+
+## 兼容性与安装
+
+此版本适用于 **DSH 0.2.3-alpha.2**，需要 Node.js `^24.22.3` 或 `>=26.13.1`。其他 DSH 版本的客户端接口可能不同；安装器会拒绝不匹配的版本。
+
+仓库公开上传到 GitHub 后，将 `OWNER` 替换为 GitHub 用户名或组织名，`COMMIT_SHA` 替换为实际提交号：
 
 ```sh
 dsh plugin --profile web add 'github:OWNER/dsh-business-links#COMMIT_SHA'
 dsh --profile web --dump-config
-dsh --profile web
 ```
 
-把 `OWNER` 和 `COMMIT_SHA` 换成实际仓库所有者与已发布的 commit。`--dump-config` 应显示 `@deepseek-ai/dsh-business-links` 层和 `business-links` 插件行。已经运行的 Web 工作台需要重启或重新加载配置。桌面版用户可在应用内的插件管理页面为当前 profile 安装同一仓库。
+第二条命令应显示 `dsh-business-links` 配置层及 `business-links` 插件行。随后启动或刷新 Web 工作台。桌面应用可在其插件管理页面为当前 profile 安装同一 GitHub 地址。Git 安装直接使用仓库中的 `lib/`，不需要授权安装时构建。
 
-也可以在 DSH 的插件管理页面粘贴 `github:OWNER/dsh-business-links#COMMIT_SHA` 安装。此仓库已包含 `lib/`，安装时无需执行构建脚本。若原有 overlay 已手动加载 `business-links`，请先移除其中的旧插件行，避免两个来源同时注册同一个侧栏入口。
+如果已有 overlay 手动加载旧版 `business-links`，先移除旧插件行，再安装本插件，以免重复注册侧栏入口。
 
-## 使用与数据
+## 使用方法
 
-在左侧展开「业务系统」，进入「管理业务系统」添加网址。每个浏览器最多保存 30 个链接；HTTPS 工作台只接受 HTTPS 网址，HTTP 工作台也可添加 HTTP 网址。目标网站的登录仍由目标网站负责。若网站禁止 iframe 嵌入，请使用新窗口打开。
+1. 点击左侧「业务系统」展开菜单，点击「管理业务系统」。
+2. 点击「添加业务系统」，填写名称和完整网址，然后保存。名称最多 40 个字符，网址最多 2048 个字符。
+3. 在管理页使用「上移」「下移」调整顺序，使用「左侧显示」开关隐藏或重新显示子菜单；隐藏的链接仍保留在管理页。也可编辑或删除链接。
+4. 点击子菜单中的系统名称，在 DSH 主区域打开网页。页面顶部的「在新窗口打开」可用于不能内嵌的网站。
 
-配置保存在当前浏览器的 `localStorage` 中，不跨设备同步；同源下的不同 DSH 登录账号会看到相同的本地链接。导出为包含 `version: 1` 和 `links` 的 JSON 文件。导入会按 ID、名称（不区分大小写）或完整网址合并，保留原有位置并追加新链接；无效文件不会修改当前配置。请仅导入来自可信来源的配置文件。
+每个浏览器最多保存 30 个链接。HTTPS 工作台只接受 HTTPS 网址；HTTP 工作台也接受 HTTP 网址。带有用户名或密码的网址以及 `javascript:`、`data:` 等非网页协议会被拒绝。
 
-## 仓库内容与维护
+## 导入与导出链接配置
 
-- `src/`：TypeScript 与 React 源码。
-- `lib/index.js`、`lib/client.js`：供 DSH 加载的预构建文件。
-- `cordis.patch.yml`：安装后自动启用插件的 Web profile 配置层。
+在「管理业务系统」页点击「导出配置」，浏览器会下载 `dsh-business-systems.json`，包含当前顺序和隐藏状态。点击「导入配置」选择 JSON 文件即可合并配置。文件格式如下；导入时 `id` 可省略，插件会为新链接生成 ID：
 
-客户端构建使用 DSH 0.2.3-alpha.2 源码树中的专用打包器。修改 `src/` 后，需要在同版本 DSH 源码树中重新构建 `@deepseek-ai/dsh-business-links`，将新的 `lib/` 文件复制到此仓库，并再次验证安装。只改源码而不更新 `lib/` 不会改变用户安装后的行为。
+```json
+{
+  "version": 1,
+  "links": [
+    { "title": "客户管理 CRM", "url": "https://example.com/crm", "visible": true },
+    { "title": "报表中心", "url": "https://example.com/reports", "visible": false }
+  ]
+}
+```
 
-本插件依据 MIT 许可证分发。源代码来自 DeepSeek Harness 的 `packages/experimental/business-links`。
+导入按 ID、名称（不区分大小写）或完整网址识别已有链接。匹配项更新内容并保留原位置；新链接按文件顺序追加。也接受以 `label` 代替 `title` 的链接。文件不得超过 256 KB、30 条；格式或网址校验失败时，现有配置保持不变。
 
-## 上传到自己的 GitHub
+链接保存在当前浏览器的 `localStorage`（键名 `dsh:business-links:v1`）中，不跨设备同步。同一浏览器来源下的不同 DSH 登录账号会看到相同链接。目标网站自行管理登录；若其 CSP 或 `X-Frame-Options` 禁止 iframe 嵌入，请使用新窗口打开。
 
-在 GitHub 新建一个空的公开仓库 `dsh-business-links`，然后在此目录运行：
+## 插件配置与维护
+
+仓库的 [`cordis.patch.yml`](cordis.patch.yml) 在安装后自动插入 `business-links` 插件行；无需配置 API Key 或业务系统网址。业务网址通过管理页添加，或通过上述 JSON 文件导入。此插件只提供人工导航，不向模型添加工具或输入。
+
+`src/` 是 TypeScript 和 React 源码，`lib/` 是 DSH 加载的预构建文件。客户端构建使用 DSH 0.2.3-alpha.2 源码树中的专用打包器。修改源码后，须用同版本 DSH 重新构建并提交新的 `lib/`；只修改 `src/` 不会改变安装后的行为。
+
+本插件按 MIT 许可证分发，源代码提取自 DeepSeek Harness 的 `packages/experimental/business-links`。
+
+## 上传到 GitHub
+
+在 GitHub 新建空的公开仓库 `dsh-business-links`，然后在本目录运行：
 
 ```sh
 git remote add origin git@github.com:OWNER/dsh-business-links.git
 git push -u origin main
 ```
 
-将 `OWNER` 换成你的 GitHub 用户名或组织名。推送后，把上文的安装命令替换为仓库实际的 commit SHA，即可分享给其他使用相同 DSH 版本的用户。
+将 `OWNER` 换成实际用户名或组织名。分享安装命令时，建议使用确定的提交号，避免仓库更新后安装到不同代码。
